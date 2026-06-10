@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="resultado">12</p>
+        <button id="iniciar">Iniciar</button>
+        <button id="parar">Parar</button>
+         <button id="reiniciar">Reiniciar</button>
+</body>
+
+<script>
+const boton = document.getElementById("iniciar");
+const noton = document.getElementById("parar");
+const roton = document.getElementById("reiniciar")
+let cuenta = 12
+let interval = null
+boton.addEventListener("click",iniciar)
+function iniciar() {
+  interval = setInterval(function() {
+    cuenta = cuenta -1
+    resultado.innerHTML = cuenta
+  }, 1000)
+  if(cuenta == 0){
+    parar
+    resultado.innerHTML = "Ya"
+}
+}
+noton.addEventListener("click", parar)
+function parar(){
+    clearInterval(interval);
+}
+roton.addEventListener("click",reiniciar)
+function reiniciar(){
+    cuenta = 12
+    resultado.innerHTML = cuenta
+    clearInterval(interval);
+}
+
+</script>
+</html>
